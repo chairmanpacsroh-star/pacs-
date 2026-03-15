@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>PACS Roh Complaint Portal</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+margin:0;
+background:#eef2f5;
+
+}
+
+header{
+
+background:#0a6a3b;
+color:white;
+padding:15px;
+text-align:center;
+
+}
+
+.box{
+
+background:white;
+margin:15px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 5px gray;
+
+}
+
+input,textarea{
+
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:10px;
+
+}
+
+button{
+
+background:#0a6a3b;
+color:white;
+border:none;
+padding:10px;
+width:100%;
+cursor:pointer;
+
+}
+
+footer{
+
+background:black;
+color:white;
+text-align:center;
+padding:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>PACS Roh Digital Service Center</h2>
+
+<p>Complaint Management Portal</p>
+
+</header>
+
+<div class="box">
+
+<h3>Submit Complaint</h3>
+
+<input id="name" placeholder="Name">
+
+<input id="mobile" placeholder="Mobile Number">
+
+<textarea id="text" placeholder="Write Complaint"></textarea>
+
+<button onclick="addComplaint()">
+
+Submit
+
+</button>
+
+<p id="cid"></p>
+
+</div>
+
+<div class="box">
+
+<h3>Status Check</h3>
+
+<input id="search" placeholder="Enter Complaint ID">
+
+<button onclick="checkStatus()">
+
+Check Status
+
+</button>
+
+<p id="status"></p>
+
+</div>
+
+<div class="box">
+
+<h3>Admin Login</h3>
+
+<input id="aid" placeholder="Admin ID">
+
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="login()">
+
+Login
+
+</button>
+
+<div id="panel" style="display:none">
+
+<h3>All Complaints</h3>
+
+<div id="list"></div>
+
+</div>
+
+</div>
+
+<footer>
+
+PACS Roh © 2026
+
+</footer>
+
+<script>
+
+var ADMIN="8969276441";
+
+var PASS="8969276441";
+
+var complaints=[];
+
+function addComplaint(){
+
+var name=name=document.getElementById("name").value;
+
+var mobile=document.getElementById("mobile").value;
+
+var text=document.getElementById("text").value;
+
+if(name==""||mobile==""||text==""){
+
+alert("Fill all details");
+
+return;
+
+}
+
+var id="PACS"+Math.floor(Math.random()*10000);
+
+var obj={
+
+id:id,
+
+name:name,
+
+mobile:mobile,
+
+text:text,
+
+status:"Pending"
+
+};
+
+complaints.push(obj);
+
+document.getElementById("cid").innerHTML=
+
+"Your Complaint ID: "+id;
+
+}
+
+function checkStatus(){
+
+var sid=document.getElementById("search").value;
+
+var found="Complaint Not Found";
+
+for(var i=0;i<complaints.length;i++){
+
+if(complaints[i].id==sid){
+
+found="Status: "+complaints[i].status;
+
+}
+
+}
+
+document.getElementById("status").innerHTML=found;
+
+}
+
+function login(){
+
+var id=document.getElementById("aid").value;
+
+var pass=document.getElementById("pass").value;
+
+if(id==ADMIN && pass==PASS){
+
+document.getElementById("panel").style.display="block";
+
+show();
+
+}
+
+else{
+
+alert("Wrong login");
+
+}
+
+}
+
+function show(){
+
+var data="";
+
+for(var i=0;i<complaints.length;i++){
+
+data+=`
+
+<div class="box">
+
+ID: ${complaints[i].id}<br>
+
+Name: ${complaints[i].name}<br>
+
+Complaint: ${complaints[i].text}<br>
+
+Status: ${complaints[i].status}
+
+<br><br>
+
+<button onclick="solve(${i})">
+
+Solve
+
+</button>
+
+</div>
+
+`;
+
+}
+
+document.getElementById("list").innerHTML=data;
+
+}
+
+function solve(i){
+
+complaints[i].status="Solved";
+
+show();
+
+}
+
+</script>
+
+</body>
+
+</html>
